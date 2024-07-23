@@ -1,7 +1,6 @@
 import 'package:cerat/core/constants/numbers_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/constants/colors.dart';
 
@@ -23,7 +22,7 @@ class DefaultButton extends StatelessWidget {
     this.margin,
     this.padding,
     this.alignment,
-    this.isGradient = false,
+    this.isGradient = true,
   });
 
   final Function() onTap;
@@ -48,14 +47,14 @@ class DefaultButton extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         color: isGradient == false ? buttonColor : null,
-        borderRadius: BorderRadius.circular(radius ?? 6),
+        borderRadius: BorderRadius.circular(radius ?? 8),
         border: border,
         gradient: isGradient == false
             ? null
             : const LinearGradient(
                 colors: AppColors.linearColor,
-                begin: FractionalOffset(0.0, 0.0),
-                end: FractionalOffset(1.0, 0.0),
+                begin: FractionalOffset(0.0, 0.5),
+                end: FractionalOffset(1.0, 0.5),
                 stops: [0.0, 1.0],
                 tileMode: TileMode.clamp),
       ),
@@ -109,6 +108,6 @@ Widget circleIconButton(
         height: 45,
         decoration: BoxDecoration(
             shape: BoxShape.circle, border: Border.all(color: borderColor)),
-        child: SvgPicture.asset(icon),
+        child: Image.asset(icon),
       ),
     );

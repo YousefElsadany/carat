@@ -3,7 +3,7 @@ import 'package:cerat/core/constants/strings.dart';
 import 'package:flutter/material.dart';
 
 AppBar customAppBar(BuildContext context, {bool isTitle = false}) => AppBar(
-      title: isTitle ? null : Image.asset(AppImages.appbarImage),
+      title: isTitle ? Image.asset(AppImages.appbarImage) : null,
       centerTitle: true,
       leading: IconButton(
           onPressed: () {

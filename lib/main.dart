@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,7 @@ import 'core/constants/strings.dart';
 import 'core/constants/themes.dart';
 import 'core/global_bloc/app_cubit/app_cubit.dart';
 import 'core/global_bloc/bloc_observer.dart';
+import 'core/global_bloc/internet_cubit/internet_cubit.dart';
 import 'core/localization/app_strings_extension.dart';
 import 'core/router/app_router.dart';
 import 'core/services/cache_helper.dart';
@@ -44,6 +46,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => AppCubit()..initAppCubit(),
           lazy: false,
+        ),
+        BlocProvider(
+          create: ((context) => InternetCubit(Connectivity())),
         ),
       ],
       child: BlocBuilder<AppCubit, AppState>(builder: (context, state) {

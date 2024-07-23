@@ -102,6 +102,8 @@ class DefaultTextField extends StatelessWidget {
       },
       onChanged: onChanged,
       decoration: InputDecoration(
+        fillColor: AppColors.lightGray,
+        filled: true,
         contentPadding: contentPadding ??
             EdgeInsetsDirectional.only(
               start: 11.w,
@@ -111,7 +113,7 @@ class DefaultTextField extends StatelessWidget {
         hintStyle: Theme.of(context)
             .textTheme
             .headlineMedium!
-            .copyWith(color: AppColors.lightGray),
+            .copyWith(color: AppColors.lightTexts),
         counterText: "",
         errorText: "",
         prefixIcon: prefix,
@@ -119,7 +121,7 @@ class DefaultTextField extends StatelessWidget {
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
           borderSide:
-              BorderSide(width: 1, color: borderColor ?? AppColors.lightGray),
+              BorderSide(width: 1, color: borderColor ?? AppColors.border),
         ),
         focusedBorder: outlineInputBorder,
         focusedErrorBorder: outlineInputBorder,
@@ -132,6 +134,6 @@ class DefaultTextField extends StatelessWidget {
 }
 
 OutlineInputBorder outlineInputBorder = OutlineInputBorder(
-  borderSide: const BorderSide(width: 1, color: AppColors.lightGray),
+  borderSide: const BorderSide(width: 1, color: AppColors.border),
   borderRadius: BorderRadius.circular(6),
 );

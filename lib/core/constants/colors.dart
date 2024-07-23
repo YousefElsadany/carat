@@ -13,7 +13,7 @@ class AppColors {
   static const Color blueText = Color(0xFF1A295E);
   static const Color darkGrey = Color(0xFF363940);
   static const Color lightDarkGrey = Color(0xFF222327);
-  static const Color mediumGrey = Color(0xFF726f6f);
+  static const Color mediumGrey = Color(0xFFA2A2A2);
   static const Color lightGray = Color(0xFFF7F8F9);
 
   /// App Color
@@ -23,6 +23,7 @@ class AppColors {
       AppMaterialColor.primarySwatch(primaryColor);
   static const Color secondColor = Color(0xFF18A558);
   static const Color lightBlue = Color(0xFFF6F8FD);
+  static const Color lightGreen = Color(0xFFF3FAF7);
   static const Color lightTexts = Color(0xFF8391A1);
   static const Color semiGrey = Color(0xFFF3F3F5);
   static const Color border = Color(0xFFDDDDDD);

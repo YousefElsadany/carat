@@ -91,6 +91,7 @@ class BottomSelectionView extends StatelessWidget {
                     padding: EdgeInsets.only(
                         top: index == 0 ? 0 : 24.h, bottom: 24.h),
                     buttonColor: AppColors.transparent,
+                    isGradient: false,
                     boxShadow: const [],
                     border: const Border(
                         bottom: BorderSide(color: AppColors.lightGray)),
@@ -107,12 +108,12 @@ class BottomSelectionView extends StatelessWidget {
                           decoration: BoxDecoration(
                               color: AppColors.lightBlue,
                               borderRadius: BorderRadius.circular(10)),
-                          child: SvgPicture.asset(AppIcons.location),
+                          child: Image.asset(AppIcons.location),
                         ),
                         Text(
                           data[index].name ?? '',
                           style: AppTextStyle.textStyleMedium(
-                              fontSize: AppFontSize.s16),
+                              fontSize: AppFontSize.s14),
                         ),
                         const Spacer(),
                         if (data[index].value != null)

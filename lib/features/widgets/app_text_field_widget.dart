@@ -1,3 +1,4 @@
+import 'package:cerat/core/constants/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -85,7 +86,7 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
           children: [
             widget.content ??
                 DefaultTextField(
-                  controller: widget.textEditingController!,
+                  controller: widget.textEditingController,
                   hintText: widget.hintText ?? "",
                   readOnly: widget.readOnly ??
                       widget.suffix == 1 ||
@@ -139,20 +140,20 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
                                   children: [
                                     InkWell(
                                       onTap: () {
-                                        if (widget.textEditingController!.text
+                                        if (widget.textEditingController.text
                                             .isEmpty) {
-                                          widget.textEditingController!.text =
+                                          widget.textEditingController.text =
                                               "1";
                                         } else {
                                           int plusValue = int.parse(widget
-                                              .textEditingController!.text);
+                                              .textEditingController.text);
                                           plusValue++;
-                                          widget.textEditingController!.text =
+                                          widget.textEditingController.text =
                                               "$plusValue";
                                           setState(() {});
                                           if (widget.onTapCount != null) {
                                             widget.onTapCount!(widget
-                                                .textEditingController!.text);
+                                                .textEditingController.text);
                                           }
                                         }
                                       },
@@ -173,15 +174,15 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
                                     InkWell(
                                       onTap: () {
                                         int minusValue = int.parse(
-                                            widget.textEditingController!.text);
+                                            widget.textEditingController.text);
                                         if (minusValue > 1) {
                                           minusValue--;
-                                          widget.textEditingController!.text =
+                                          widget.textEditingController.text =
                                               "$minusValue";
                                           setState(() {});
                                           if (widget.onTapCount != null) {
                                             widget.onTapCount!(widget
-                                                .textEditingController!.text);
+                                                .textEditingController.text);
                                           }
                                         }
                                       },
@@ -241,11 +242,10 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
                                                   Icons.location_searching,
                                                   color: AppColors.darkGrey,
                                                 )
-                                            : Icon(
+                                            : Image.asset(
                                                 visible
-                                                    ? Icons.visibility_rounded
-                                                    : Icons
-                                                        .visibility_off_rounded,
+                                                    ? AppIcons.eyeOpen
+                                                    : AppIcons.eyeClose,
                                                 color: AppColors.darkGrey,
                                               ),
                                   ),

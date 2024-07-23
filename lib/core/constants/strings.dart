@@ -64,7 +64,6 @@ class AppIcons {
   static const String reload = "$iconPath/reload.png";
   static const String savedMosques = "$iconPath/savedMosques.png";
   static const String search = "$iconPath/Search.png";
-  static const String send = "$iconPath/send.png";
   static const String setting = "$iconPath/Setting.png";
   static const String share = "$iconPath/share.png";
   static const String termsConditions = "$iconPath/termsConditions.png";
@@ -73,6 +72,17 @@ class AppIcons {
   static const String warning = "$iconPath/warning.png";
   static const String warning1 = "$iconPath/warning1.png";
   static const String whats = "$iconPath/whats.png";
+  static const String home = "$iconPath/home.svg";
+  static const String provisions = "$iconPath/provisions.svg";
+  static const String mosques = "$iconPath/mosques.svg";
+  static const String funerals = "$iconPath/funerals.svg";
+  static const String home1 = "$iconPath/home-1.svg";
+  static const String provisions1 = "$iconPath/provisions-1.svg";
+  static const String mosques1 = "$iconPath/mosques-1.svg";
+  static const String funerals1 = "$iconPath/funerals-1.svg";
+  static const String addFunerals = "$iconPath/addFunerals.svg";
+  static const String send = "$iconPath/send.svg";
+  static const String chatt = "$iconPath/chat.svg";
 }
 
 class CacheKeys {
@@ -94,6 +104,7 @@ class AppRouterNames {
   static const changePasswordScreen = '/changePassword-screen';
   static const enterPhoneNumScreen = '/enterPhoneNum-screen';
   static const verifyOTPScreen = '/verifyOTP-screen';
+  static const mosqueDetailsScreen = '/mosqueDetails-screen';
   static const mainScreen = '/main-screen';
 
   /// General Screens
