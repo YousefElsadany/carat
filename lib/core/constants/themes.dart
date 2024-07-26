@@ -122,7 +122,7 @@ class AppThemes {
             statusBarIconBrightness: Brightness.light,
           ),
           // elevation: 0.0,
-          titleSpacing: 0,
+          toolbarHeight: 80,
           // backgroundColor: AppColors.transparent,
         ),
       );

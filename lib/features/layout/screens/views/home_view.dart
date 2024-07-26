@@ -67,7 +67,7 @@ class _HomeViewState extends State<HomeView> {
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) => GestureDetector(
                             onTap: () {
-                              context.goTo(AppRouterNames.mosqueDetailsScreen);
+                              context.goTo(AppRouterNames.funeralDetailsScreen);
                             },
                             child: const MosqueItem(),
                           ),

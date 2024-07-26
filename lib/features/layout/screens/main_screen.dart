@@ -1,4 +1,5 @@
 import 'package:cerat/core/constants/navigator_extension.dart';
+import 'package:cerat/features/layout/screens/views/funerals_view.dart';
 import 'package:cerat/features/layout/screens/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +22,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   List<Widget> views = [
     const HomeView(),
-    Container(),
+    const FuneralsView(),
     Container(),
     Container()
   ];
@@ -111,13 +112,13 @@ class _MainScreenState extends State<MainScreen> {
               BottomNavigationBarItem(
                 icon: Column(
                   children: [
-                    SvgPicture.asset(currentIndex == 3
+                    SvgPicture.asset(currentIndex == 2
                         ? AppIcons.mosques
                         : AppIcons.mosques1),
                     Text(
                       'المساجد',
                       style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                          color: currentIndex == 3
+                          color: currentIndex == 2
                               ? AppColors.secondColor
                               : AppColors.mediumGrey),
                     ),
@@ -128,13 +129,13 @@ class _MainScreenState extends State<MainScreen> {
               BottomNavigationBarItem(
                 icon: Column(
                   children: [
-                    SvgPicture.asset(currentIndex == 4
+                    SvgPicture.asset(currentIndex == 3
                         ? AppIcons.provisions
                         : AppIcons.provisions1),
                     Text(
                       'الاحكام',
                       style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                          color: currentIndex == 4
+                          color: currentIndex == 3
                               ? AppColors.secondColor
                               : AppColors.mediumGrey),
                     ),

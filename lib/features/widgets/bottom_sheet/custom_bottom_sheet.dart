@@ -34,12 +34,12 @@ Future<dynamic> customBottomSheet(context,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 IconButton(
-                  icon: SvgPicture.asset(AppIcons.close),
+                  icon: Image.asset(AppIcons.close),
                   onPressed: () {
                     Navigator.pop(context);
                   },
                 ),
-                Text(title, style: Theme.of(context).textTheme.bodyLarge),
+                Text(title, style: Theme.of(context).textTheme.titleLarge),
               ],
             ),
           ),

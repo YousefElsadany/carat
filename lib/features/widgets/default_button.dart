@@ -88,14 +88,19 @@ Widget secondButton(
         {required Function() onTap,
         required text,
         double? width,
-        color = AppColors.primaryColor}) =>
+        double? height,
+        Widget? child,
+        color = AppColors.secondColor}) =>
     DefaultButton(
         onTap: onTap,
         text: text,
+        height: height ?? 50,
+        isGradient: false,
         width: width ?? double.infinity,
         border: Border.all(color: color),
         buttonColor: AppColors.transparent,
-        textColor: color);
+        textColor: color,
+        child: child);
 
 Widget circleIconButton(
         {required pressed, required icon, borderColor = AppColors.lightGray}) =>

@@ -7,7 +7,8 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/reset_change_password/reset_password.dart';
 import '../../features/general/general_screens/splash_screen.dart';
-import '../../features/layout/screens/mosque_details_screen.dart';
+import '../../features/funerals/screens/deceased_details_screen.dart';
+import '../../features/funerals/screens/funeral_details_screen.dart';
 import '../constants/strings.dart';
 
 class AppRouter {
@@ -42,9 +43,13 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const MainScreen(),
         );
-      case AppRouterNames.mosqueDetailsScreen:
+      case AppRouterNames.funeralDetailsScreen:
         return MaterialPageRoute(
-          builder: (_) => const MosqueDetailsScreen(),
+          builder: (_) => const FuneralDetailsScreen(),
+        );
+      case AppRouterNames.deceasedDetailsScreen:
+        return MaterialPageRoute(
+          builder: (_) => const DeceasedDetailsScreen(),
         );
 
       default:

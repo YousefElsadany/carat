@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/strings.dart';
@@ -72,11 +71,9 @@ class BottomSelectionView extends StatelessWidget {
           if (enableSearch ?? true)
             DefaultTextField(
               controller: _searchController,
-              border: Border.all(color: AppColors.lightDarkGrey),
-              prefix: const Icon(
-                Icons.search,
-              ),
-              borderColor: AppColors.lightDarkGrey,
+              border: Border.all(color: AppColors.border),
+              prefix: Image.asset(AppIcons.search),
+              borderColor: AppColors.border,
               hintText: "ابحث عن $listItemTitle",
             ),
           Expanded(
@@ -94,7 +91,7 @@ class BottomSelectionView extends StatelessWidget {
                     isGradient: false,
                     boxShadow: const [],
                     border: const Border(
-                        bottom: BorderSide(color: AppColors.lightGray)),
+                        bottom: BorderSide(color: AppColors.border)),
                     onTap: () {
                       Navigator.pop(context, data[index]);
                     },

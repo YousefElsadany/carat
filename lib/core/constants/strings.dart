@@ -72,6 +72,7 @@ class AppIcons {
   static const String warning = "$iconPath/warning.png";
   static const String warning1 = "$iconPath/warning1.png";
   static const String whats = "$iconPath/whats.png";
+  static const String hands = "$iconPath/hands.png";
   static const String home = "$iconPath/home.svg";
   static const String provisions = "$iconPath/provisions.svg";
   static const String mosques = "$iconPath/mosques.svg";
@@ -104,7 +105,9 @@ class AppRouterNames {
   static const changePasswordScreen = '/changePassword-screen';
   static const enterPhoneNumScreen = '/enterPhoneNum-screen';
   static const verifyOTPScreen = '/verifyOTP-screen';
+  static const funeralDetailsScreen = '/funeralDetails-screen';
   static const mosqueDetailsScreen = '/mosqueDetails-screen';
+  static const deceasedDetailsScreen = '/deceasedDetails-screen';
   static const mainScreen = '/main-screen';
 
   /// General Screens
