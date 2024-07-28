@@ -8,7 +8,8 @@ import '../../widgets/app_text_field_widget.dart';
 import '../../widgets/default_button.dart';
 
 class FilterWidget extends StatefulWidget {
-  const FilterWidget({super.key});
+  final bool isSwitch;
+  const FilterWidget({super.key, required this.isSwitch});
 
   @override
   State<FilterWidget> createState() => _FilterWidgetState();
@@ -25,36 +26,61 @@ class _FilterWidgetState extends State<FilterWidget> {
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: AppTextFieldWidget(
               textEditingController: cityController,
-              title: 'المدينة',
-              suffix: 1,
-              hintText: 'اختر المدينة',
+              title: widget.isSwitch ? 'عمر المتوفي' : 'المدينة',
+              suffix: widget.isSwitch ? 0 : 1,
+              hintText: widget.isSwitch ? 'أدخل عمر المتوفي' : 'اختر المدينة',
               loading: false,
               keyboardType: TextInputType.text,
-              bottomSheetOnTapItem: (value) {
-                cityController.text = value.name ?? '';
-                setState(() {});
-              },
-              bottomSheetData: [
-                IdNameModel(
-                  id: 1,
-                  name: 'الرياض',
-                ),
-              ]),
+              bottomSheetOnTapItem: widget.isSwitch
+                  ? null
+                  : (value) {
+                      cityController.text = value.name ?? '';
+                      setState(() {});
+                    },
+              bottomSheetData: widget.isSwitch
+                  ? null
+                  : [
+                      IdNameModel(
+                        id: 1,
+                        name: 'الرياض',
+                      ),
+                    ]),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: AppTextFieldWidget(
               textEditingController: regionController,
-              title: 'المنطقة',
+              title: widget.isSwitch ? 'مسجد صلاة الجنازة' : 'المنطقة',
               suffix: 1,
-              hintText: 'اختر المنطقة',
+              hintText: widget.isSwitch ? "إختر المسجد" : 'اختر المنطقة',
               loading: false,
               keyboardType: TextInputType.text,
               bottomSheetOnTapItem: (value) {
                 regionController.text = value.name ?? '';
                 setState(() {});
               },
-              bottomSheetData: [
+              bottomSheetData:widget.isSwitch ?[
+                 IdNameModel(
+                  id: 1,
+                  value: "الرياض , حافة",
+                  name: 'مسجد الفاروق',
+                ),
+                IdNameModel(
+                  id: 2,
+                  value: "الرياض , حافة",
+                  name: "مسجد النور",
+                ),
+                IdNameModel(
+                  id: 3,
+                  value: "الرياض , حافة",
+                  name: "مسجد المهدي",
+                ),
+                IdNameModel(
+                  id: 4,
+                  value: "الرياض , حافة",
+                  name: "مسجد الفتح",
+                ),
+              ]: [
                 IdNameModel(
                   id: 1,
                   name: 'الدلم',

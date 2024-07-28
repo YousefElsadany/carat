@@ -18,6 +18,7 @@ class AppImages {
   static const String share = "$imagePath/share.png";
   static const String warning = "$imagePath/warning.png";
   static const String wifi = "$imagePath/wifi.png";
+  static const String map = "$imagePath/map.png";
 }
 
 class AppIcons {
@@ -107,6 +108,9 @@ class AppRouterNames {
   static const verifyOTPScreen = '/verifyOTP-screen';
   static const funeralDetailsScreen = '/funeralDetails-screen';
   static const mosqueDetailsScreen = '/mosqueDetails-screen';
+  static const doneScreen = '/done-screen';
+  static const prayDescScreen = '/prayDesc-screen';
+  static const funeralRulingsScreen = '/funeralRulings-screen';
   static const deceasedDetailsScreen = '/deceasedDetails-screen';
   static const mainScreen = '/main-screen';
 

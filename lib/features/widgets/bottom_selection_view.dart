@@ -115,9 +115,8 @@ class BottomSelectionView extends StatelessWidget {
                         const Spacer(),
                         if (data[index].value != null)
                           Text(
-                            '${data[index].value} أيام',
-                            style: AppTextStyle.textStyleMedium(
-                                fontSize: AppFontSize.s16),
+                            '${data[index].value}',
+                            style:Theme.of(context).textTheme.titleSmall!.copyWith(color: AppColors.lightTexts),
                           ),
                       ],
                     ),

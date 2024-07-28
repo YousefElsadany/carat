@@ -9,6 +9,8 @@ import '../../../core/constants/colors.dart';
 import '../../../core/constants/enums.dart';
 import '../../../core/constants/strings.dart';
 import '../../../core/global_bloc/internet_cubit/internet_cubit.dart';
+import 'views/mosques_view.dart';
+import 'views/rulings_view.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({
@@ -23,8 +25,8 @@ class _MainScreenState extends State<MainScreen> {
   List<Widget> views = [
     const HomeView(),
     const FuneralsView(),
-    Container(),
-    Container()
+    const MosquesView(),
+    const RulingsView()
   ];
   int currentIndex = 0;
   @override

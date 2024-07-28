@@ -12,3 +12,5 @@ enum RealEstateOwnerType {
 }
 
 enum InternetState { initial, connected, disconnected }
+
+enum PrayState { before, now, after }
