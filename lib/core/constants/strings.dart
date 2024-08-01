@@ -19,10 +19,11 @@ class AppImages {
   static const String warning = "$imagePath/warning.png";
   static const String wifi = "$imagePath/wifi.png";
   static const String map = "$imagePath/map.png";
+  static const String success = "$imagePath/success.svg";
 }
 
 class AppIcons {
-  static const String about = "$iconPath/About.png";
+  static const String about = "$iconPath/About.svg";
   static const String asr1 = "$iconPath/Asr-1.png";
   static const String asr = "$iconPath/Asr.png";
   static const String backCir = "$iconPath/backCir.png";
@@ -47,14 +48,14 @@ class AppIcons {
   static const String filter = "$iconPath/filter.png";
   static const String flag = "$iconPath/Flag.png";
   static const String forward = "$iconPath/forward.png";
-  static const String help = "$iconPath/help.png";
+  static const String help = "$iconPath/help.svg";
   static const String history = "$iconPath/History.png";
-  static const String icBaselineDelete = "$iconPath/ic_baseline-delete.png";
+  static const String remove = "$iconPath/remove.png";
   static const String ishaa1 = "$iconPath/Ishaa-1.png";
   static const String ishaa = "$iconPath/Ishaa.png";
   static const String location = "$iconPath/Location.png";
   static const String location2 = "$iconPath/location2.png";
-  static const String logout = "$iconPath/logout.png";
+  static const String logout = "$iconPath/logout.svg";
   static const String maghrab1 = "$iconPath/Maghrab-1.png";
   static const String maghrab = "$iconPath/Maghrab.png";
   static const String mosque = "$iconPath/mosque.png";
@@ -63,16 +64,22 @@ class AppIcons {
   static const String notification = "$iconPath/Notification.png";
   static const String placeholder = "$iconPath/placeholder.png";
   static const String reload = "$iconPath/reload.png";
-  static const String savedMosques = "$iconPath/savedMosques.png";
+  static const String savedMosques = "$iconPath/savedMosques.svg";
   static const String search = "$iconPath/Search.png";
-  static const String setting = "$iconPath/Setting.png";
+  static const String setting = "$iconPath/Setting.svg";
   static const String share = "$iconPath/share.png";
+  static const String sharee = "$iconPath/sharee.svg";
   static const String termsConditions = "$iconPath/termsConditions.png";
   static const String timer = "$iconPath/timer.png";
   static const String video = "$iconPath/video.png";
   static const String warning = "$iconPath/warning.png";
   static const String warning1 = "$iconPath/warning1.png";
-  static const String whats = "$iconPath/whats.png";
+  static const String whats = "$iconPath/whats.svg";
+  static const String facebook = "$iconPath/facebook.svg";
+  static const String instagram = "$iconPath/instagram.svg";
+  static const String mail = "$iconPath/mail.svg";
+  static const String support = "$iconPath/support.svg";
+  static const String twitter = "$iconPath/twitter.svg";
   static const String hands = "$iconPath/hands.png";
   static const String home = "$iconPath/home.svg";
   static const String provisions = "$iconPath/provisions.svg";
@@ -111,8 +118,17 @@ class AppRouterNames {
   static const doneScreen = '/done-screen';
   static const prayDescScreen = '/prayDesc-screen';
   static const funeralRulingsScreen = '/funeralRulings-screen';
+  static const profileScreen = '/profile-screen';
+  static const savedMosquesScreen = '/savedMosques-screen';
   static const deceasedDetailsScreen = '/deceasedDetails-screen';
   static const mainScreen = '/main-screen';
+  static const shareAppScreen = '/shareApp-screen';
+  static const helpScreen = '/help-screen';
+  static const contactScreen = '/contact-screen';
+  static const complanesScreen = '/complanes-screen';
+  static const whoUsScreen = '/whoUs-screen';
+  static const settingsScreen = '/settings-screen';
+  static const successScreen = '/success-screen';
 
   /// General Screens
   static const rNoInternet = '/noInternet';

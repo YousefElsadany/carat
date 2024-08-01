@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/strings.dart';
@@ -85,7 +84,7 @@ Widget bottomSheetItem(context,
                   decoration: BoxDecoration(
                       color: colorImage ?? const Color(0xfffff2f5),
                       shape: BoxShape.circle),
-                  child: SvgPicture.asset(icon)),
+                  child: Image.asset(icon)),
               const SizedBox(width: 10),
               Text(title, style: Theme.of(context).textTheme.bodyLarge),
             ],

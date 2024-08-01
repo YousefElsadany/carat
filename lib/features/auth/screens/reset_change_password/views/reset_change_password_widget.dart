@@ -81,13 +81,15 @@ class _ResetAndChangePasswordState extends State<ResetAndChangePassword> {
     var newPasswordController = widget.newPasswordController;
     var reNewPasswordController = widget.reNewPasswordController;
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       child: Form(
         key: formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('اعادة تعيين كلمة المرور',
+        child: SizedBox(
+          height: context.screenHeight(context) / 1.2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('اعادة تعيين كلمة المرور',
                 style: Theme.of(context).textTheme.displayLarge),
             SizedBox(height: 10.h),
             Text("قم بتعيين كلمة مرور جديدة مختلفة عن السابقة",
@@ -96,86 +98,82 @@ class _ResetAndChangePasswordState extends State<ResetAndChangePassword> {
                     .bodySmall!
                     .copyWith(color: AppColors.lightTexts)),
             SizedBox(height: 10.h),
-            Expanded(
-              child: ListView(
-                children: [
-                  widget.isChangePassword == false
-                      ? Container()
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+              widget.isChangePassword == false
+                  ? Container()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                               Text("كلمة السر القديمة",
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineLarge),
-                              SizedBox(height: 10.h),
-                              DefaultTextField(
-                                  suffix: IconButton(
-                                    onPressed: () => _changePasswordIcon(),
-                                    icon: Icon(_suffinxOld,
-                                        color: AppColors.darkGrey, size: 22),
-                                  ),
-                                  obscureText: _isShowOldPass,
-                                  controller: oldPasswordController,
-                                  keyboardType: TextInputType.visiblePassword,
+                          SizedBox(height: 10.h),
+                          DefaultTextField(
+                              suffix: IconButton(
+                                onPressed: () => _changePasswordIcon(),
+                                icon: Icon(_suffinxOld,
+                                    color: AppColors.darkGrey, size: 22),
+                              ),
+                              obscureText: _isShowOldPass,
+                              controller: oldPasswordController,
+                              keyboardType: TextInputType.visiblePassword,
                                   hintText: "ادخل كلمة السر القديمة"),
-                            ]),
-                  SizedBox(height: 10.h),
+                        ]),
+              SizedBox(height: 10.h),
                   Text("كلمة السر الجديدة",
-                      style: Theme.of(context).textTheme.headlineLarge),
-                  SizedBox(height: 10.h),
-                  DefaultTextField(
-                      suffix: IconButton(
-                        onPressed: () => _changeNewPasswordIcon(),
+                  style: Theme.of(context).textTheme.headlineLarge),
+              SizedBox(height: 10.h),
+              DefaultTextField(
+                  suffix: IconButton(
+                    onPressed: () => _changeNewPasswordIcon(),
                         icon: Icon(_suffinxNew,
                             color: AppColors.darkGrey, size: 22),
-                      ),
-                      obscureText: _isShowNewPass,
-                      validator: (val) {
-                        return AppValidators.validatePw(val);
-                      },
-                      controller: newPasswordController,
-                      keyboardType: TextInputType.visiblePassword,
+                  ),
+                  obscureText: _isShowNewPass,
+                  validator: (val) {
+                    return AppValidators.validatePw(val);
+                  },
+                  controller: newPasswordController,
+                  keyboardType: TextInputType.visiblePassword,
                       hintText: "ادخل كلمة السر الجديدة"),
-                  SizedBox(height: 10.h),
+              SizedBox(height: 10.h),
                   Text("تأكيد كلمة السر الجديدة",
-                      style: Theme.of(context).textTheme.headlineLarge),
-                  SizedBox(height: 10.h),
-                  DefaultTextField(
-                      suffix: IconButton(
-                        onPressed: () => _changeReNewPasswordIcon(),
-                        icon: Icon(_suffinxReNew,
-                            color: AppColors.darkGrey, size: 22),
-                      ),
-                      validator: (val) {
-                        return AppValidators.validateRePw(
-                            val, newPasswordController.text);
+                  style: Theme.of(context).textTheme.headlineLarge),
+              SizedBox(height: 10.h),
+              DefaultTextField(
+                  suffix: IconButton(
+                    onPressed: () => _changeReNewPasswordIcon(),
+                    icon: Icon(_suffinxReNew,
+                        color: AppColors.darkGrey, size: 22),
+                  ),
+                  validator: (val) {
+                    return AppValidators.validateRePw(
+                        val, newPasswordController.text);
+                  },
+                  obscureText: _isShowReNewPass,
+                  controller: reNewPasswordController,
+                  keyboardType: TextInputType.visiblePassword,
+                  hintText: "تأكيد كلمة السر الجديدة"),
+              const Spacer(),
+              DefaultButton(onTap: widget.submitPressed, text: "إعادة التعيين"),
+              if (widget.isChangePassword == true)
+                Center(
+                  child: TextButton(
+                      onPressed: () {
+                        // Navigator.of(context).pushNamed(
+                        //     AppRouterNames.resetPasswordScreen,
+                        //     arguments: true);
+                        Navigator.of(context)
+                            .pushNamed(AppRouterNames.forgetPassRequestScreen);
                       },
-                      obscureText: _isShowReNewPass,
-                      controller: reNewPasswordController,
-                      keyboardType: TextInputType.visiblePassword,
-                      hintText: "تأكيد كلمة السر الجديدة"),
-                ],
-              ),
-            ),
-            DefaultButton(onTap: widget.submitPressed, text: "إعادة التعيين"),
-            if (widget.isChangePassword == true)
-              Center(
-                child: TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pushNamed(
-                          AppRouterNames.resetPasswordScreen,
-                          arguments: true);
-                      // Navigator.of(context)
-                      //     .pushNamed(AppRouterNames.forgetPassRequestScreen);
-                    },
                     child: Text("نسيت كلمة السر",
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall!
-                            .copyWith(color: AppColors.secondColor))),
-              ),
-          ],
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall!
+                              .copyWith(color: AppColors.secondColor))),
+                ),
+            ],
+          ),
         ),
       ),
     );

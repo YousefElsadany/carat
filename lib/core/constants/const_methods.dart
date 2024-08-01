@@ -269,6 +269,72 @@ Future<void> sendingMails(String email) async {
   await launchUrl(url);
 }
 
+Future<void> openFacebook() async {
+    String fbProtocolUrl;
+    if (Platform.isIOS) {
+      fbProtocolUrl = 'fb://profile/100063905354130';
+    } else {
+      fbProtocolUrl = 'fb://page/100063905354130';
+    }
+
+    String fallbackUrl = 'https://www.facebook.com/magdsoft.co';
+
+    try {
+      Uri fbBundleUri = Uri.parse(fbProtocolUrl);
+      var canLaunchNatively = await canLaunchUrl(fbBundleUri);
+
+      if (canLaunchNatively) {
+        launchUrl(fbBundleUri);
+      } else {
+        await launchUrl(Uri.parse(fallbackUrl),
+            mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      // Handle this as you prefer
+    }
+  }
+
+void openTwitter() async {
+    try {
+      Uri fbBundleUri = Uri.parse('https://x.com/telecomegypt?lang=ar');
+      var canLaunchNatively = await canLaunchUrl(fbBundleUri);
+
+      if (canLaunchNatively) {
+        launchUrl(fbBundleUri);
+      } else {
+        await launchUrl(Uri.parse('https://x.com/telecomegypt?lang=ar'),
+            mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      // Handle this as you prefer
+    }
+  }
+
+void launchInstagram() async {
+    const nativeUrl = "instagram://user?username=severinas_app";
+    const webUrl = "https://www.instagram.com/severinas_app/";
+     try {
+      Uri fbBundleUri = Uri.parse(nativeUrl);
+      var canLaunchNatively = await canLaunchUrl(fbBundleUri);
+
+      if (canLaunchNatively) {
+        launchUrl(fbBundleUri);
+      } else {
+        await launchUrl(Uri.parse(webUrl),
+            mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      // Handle this as you prefer
+    }
+    if (await canLaunch(nativeUrl)) {
+      await launch(nativeUrl);
+    } else if (await canLaunch(webUrl)) {
+      await launch(webUrl);
+    } else {
+      print("can't open Instagram");
+    }
+  }
+
 String formatDateString(
     {required String dateString,
     required String dateFormat,

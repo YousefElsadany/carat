@@ -3,6 +3,7 @@ import 'package:cerat/features/layout/screens/views/funerals_view.dart';
 import 'package:cerat/features/layout/screens/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/constants/colors.dart';
@@ -13,22 +14,56 @@ import 'views/mosques_view.dart';
 import 'views/rulings_view.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({
-    super.key,
-  });
+  final int cucurrentIndex;
+  const MainScreen({super.key, this.cucurrentIndex = 0});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
-  List<Widget> views = [
-    const HomeView(),
-    const FuneralsView(),
-    const MosquesView(),
-    const RulingsView()
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+  List<Widget> views = [];
+  List<String> drawTitle = [
+    'الجنازات المضافة',
+    'المساجد المحفوظة',
+    'من نحن',
+    'الإعدادات',
+    'المساعدة',
+    'الشروط و الأحكام',
+    'تسجيل الخروج'
   ];
-  int currentIndex = 0;
+  List<String> drawIcons = [
+    AppIcons.provisions,
+    AppIcons.savedMosques,
+    AppIcons.about,
+    AppIcons.setting,
+    AppIcons.help,
+    AppIcons.termsConditions,
+    AppIcons.logout
+  ];
+  List<String> drawRoutes = [
+    '',
+    AppRouterNames.savedMosquesScreen,
+    AppRouterNames.whoUsScreen,
+    AppRouterNames.settingsScreen,
+    AppRouterNames.helpScreen,
+    '',
+    ""
+  ];
+  @override
+  void initState() {
+    super.initState();
+    views = [
+      HomeView(scaffoldKey: _key),
+      const FuneralsView(),
+      const MosquesView(),
+      const RulingsView()
+    ];
+    currentIndex = widget.cucurrentIndex;
+  }
+
+  late int currentIndex;
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<InternetCubit, InternetState>(
@@ -44,6 +79,68 @@ class _MainScreenState extends State<MainScreen> {
       }
     }, builder: (context, state) {
       return Scaffold(
+        key: _key,
+        drawer: Drawer(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 150.h,
+                child: Container(
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.border)),
+                  padding: const EdgeInsets.only(top: 50),
+                  child: ListTile(
+                    // trailing: const Icon(Icons.arrow_forward_ios, size: 18),
+                    leading: Container(
+                      height: 51.w,
+                      width: 51.w,
+                      decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                              image: NetworkImage(
+                                  'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541'),
+                              fit: BoxFit.cover)),
+                    ),
+                    title: Text(
+                      'أحمد مصطفي',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    subtitle: Text(
+                      'الملف الشخصي',
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall!
+                          .copyWith(color: AppColors.mediumGrey),
+                    ),
+                    onTap: () {
+                      context.goTo(AppRouterNames.rProfile);
+                    },
+                  ),
+                ),
+              ),
+              ListView.separated(
+                  padding: const EdgeInsets.all(20),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) => InkWell(
+                        onTap: () {
+                          context.goTo(drawRoutes[index]);
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(drawIcons[index]),
+                            const SizedBox(width: 15),
+                            Text(drawTitle[index],
+                                style: Theme.of(context).textTheme.titleMedium),
+                          ],
+                        ),
+                      ),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 30),
+                  itemCount: drawIcons.length)
+            ],
+          ),
+        ),
         body: views[currentIndex],
         floatingActionButton: Padding(
           padding: const EdgeInsets.only(top: 12.0),

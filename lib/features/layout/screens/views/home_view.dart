@@ -8,19 +8,22 @@ import '../../../../core/constants/strings.dart';
 import '../../componants/home_appbar.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  final GlobalKey<ScaffoldState> scaffoldKey;
+  const HomeView({super.key, required this.scaffoldKey});
 
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightGray,
-      appBar: const PreferredSize(
-          preferredSize: Size.fromHeight(80), child: HomeAppbar()),
+            backgroundColor: AppColors.lightGray,
+      appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(80),
+          child: HomeAppbar(scaffoldKey: widget.scaffoldKey)),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

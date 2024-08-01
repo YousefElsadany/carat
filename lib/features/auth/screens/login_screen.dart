@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 DefaultButton(
                     onTap: () {
                       Navigator.of(context)
-                          .pushReplacementNamed(AppRouterNames.mainScreen);
+                          .pushReplacementNamed(AppRouterNames.mainScreen,arguments: 0);
                     },
                     text: 'تسجيل دخول'),
                 SizedBox(height: 15.h),

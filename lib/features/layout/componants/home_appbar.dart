@@ -4,8 +4,9 @@ import '../../../core/constants/colors.dart';
 import '../../../core/constants/strings.dart';
 
 class HomeAppbar extends StatelessWidget {
-  const HomeAppbar({super.key});
-
+  const HomeAppbar({super.key, required GlobalKey<ScaffoldState> scaffoldKey})
+      : _key = scaffoldKey;
+  final GlobalKey<ScaffoldState> _key;
   @override
   Widget build(BuildContext context) {
     return AppBar(
@@ -14,14 +15,20 @@ class HomeAppbar extends StatelessWidget {
         leadingWidth: 1,
         title: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(
-                      image: NetworkImage(
-                          'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541'))),
+            GestureDetector(
+              onTap: () {
+                // context.goTo(AppRouterNames.profileScreen);
+                _key.currentState!.openDrawer();
+              },
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: NetworkImage(
+                            'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541'))),
+              ),
             ),
             const SizedBox(width: 15),
             Column(
