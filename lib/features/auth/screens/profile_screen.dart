@@ -2,9 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cerat/core/constants/const_methods.dart';
-import 'package:cerat/core/constants/navigator_extension.dart';
 import 'package:cerat/core/constants/strings.dart';
 import 'package:cerat/features/widgets/custom_appbar.dart';
+import 'package:cerat/features/widgets/show_dialog_for_messages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -180,51 +180,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           DefaultButton(onTap: () {}, text: 'حفظ التغيرات'),
           TextButton(
               onPressed: () {
-                showDialog(
+                showCeratDialog(
                   context: context,
-                  builder: (BuildContext context) {
-                    return Dialog(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Align(
-                            alignment: AlignmentDirectional.topStart,
-                            child: TextButton(
-                                onPressed: () {
-                                  context.back();
-                                },
-                                child: Image.asset(AppIcons.close)),
-                          ),
-                          const SizedBox(height: 15),
-                          Image.asset(AppImages.warning),
-                          const SizedBox(height: 15),
-                          Text('هل أنت متأكد ؟',
-                              style: Theme.of(context).textTheme.displayMedium),
-                          const SizedBox(height: 15),
-                          Text('لن تتمكن من التراجع عن هذا',
-                              style:
-                                  Theme.of(context).textTheme.headlineMedium),
-                          Padding(
-                            padding: const EdgeInsets.all(20.0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                secondButton(
-                                    onTap: () {},
-                                    color: AppColors.lightTexts,
-                                    text: 'إلغاء',
-                                    width: context.screenWidth(context) / 3.1),
-                                DefaultButton(
-                                    onTap: () {},
-                                    text: 'نعم ، أحذف',
-                                    width: context.screenWidth(context) / 3.1),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+                  title: 'هل أنت متأكد ؟',
+                  subTitle: 'لن تتمكن من التراجع عن هذا',
+                  confirmText: 'نعم ، أحذف',
+                  cancelText: 'إلغاء',
+                  onConfirmPressed: () {},
                 );
               },
               child: Row(

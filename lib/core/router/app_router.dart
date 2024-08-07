@@ -4,11 +4,14 @@ import 'package:cerat/features/auth/screens/verify_otp_screen.dart';
 import 'package:cerat/features/layout/screens/main_screen.dart';
 import 'package:flutter/material.dart';
 
+import '../../features/add_deceaseds/screens/add_funerals_screen.dart';
+import '../../features/add_deceaseds/screens/added_success_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/profile_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/reset_change_password/reset_password.dart';
 import '../../features/funerals/screens/done_screen.dart';
+import '../../features/general/general_screens/notifications_screen.dart';
 import '../../features/general/general_screens/splash_screen.dart';
 import '../../features/funerals/screens/deceased_details_screen.dart';
 import '../../features/funerals/screens/funeral_details_screen.dart';
@@ -21,6 +24,7 @@ import '../../features/layout/screens/saved_mosques_screen.dart';
 import '../../features/layout/screens/settings_screen.dart';
 import '../../features/layout/screens/share_app_screen.dart';
 import '../../features/layout/screens/who_us_screen.dart';
+import '../../features/requestes/screens/added_requestes_screen.dart';
 import '../../features/rules/screens/funeral_rulings_screen.dart';
 import '../../features/rules/screens/pray_desc_screen.dart';
 import '../constants/strings.dart';
@@ -58,17 +62,19 @@ class AppRouter {
           builder: (_) => const VerifyOTPScreen(),
         );
       case AppRouterNames.mainScreen:
-        final arg = settings.arguments as int;
+        final arg = settings.arguments as dynamic;
         return MaterialPageRoute(
-          builder: (_) => MainScreen(cucurrentIndex: arg),
+          builder: (_) => MainScreen(cucurrentIndex: arg ?? 0),
         );
       case AppRouterNames.funeralDetailsScreen:
         return MaterialPageRoute(
           builder: (_) => const FuneralDetailsScreen(),
         );
       case AppRouterNames.deceasedDetailsScreen:
+        final arg = settings.arguments as DeceasedDetailsScreen;
         return MaterialPageRoute(
-          builder: (_) => const DeceasedDetailsScreen(),
+          builder: (_) =>
+              DeceasedDetailsScreen(isOwner: arg.isOwner, status: arg.status),
         );
       case AppRouterNames.mosqueDetailsScreen:
         return MaterialPageRoute(
@@ -123,6 +129,22 @@ class AppRouter {
       case AppRouterNames.complanesScreen:
         return MaterialPageRoute(
           builder: (_) => const ComplanesScreen(),
+        );
+      case AppRouterNames.notificationsScreen:
+        return MaterialPageRoute(
+          builder: (_) => const NotificationsScreen(),
+        );
+      case AppRouterNames.addFuneralsScreen:
+        return MaterialPageRoute(
+          builder: (_) => const AddFuneralsScreen(),
+        );
+      case AppRouterNames.addedSuccessScreen:
+        return MaterialPageRoute(
+          builder: (_) => const AddedSuccessScreen(),
+        );
+      case AppRouterNames.addedRequestesScreen:
+        return MaterialPageRoute(
+          builder: (_) => const AddedRequestesScreen(),
         );
       default:
         return null;

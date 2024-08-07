@@ -1,3 +1,4 @@
+import 'package:cerat/core/constants/navigator_extension.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/colors.dart';
@@ -55,7 +56,10 @@ class HomeAppbar extends StatelessWidget {
         //         color: AppColors.lightGray.withOpacity(0.6), thickness: 2)),
         actions: [
           IconButton(
-              onPressed: () {}, icon: Image.asset(AppIcons.notification1))
+              onPressed: () {
+                context.goTo(AppRouterNames.notificationsScreen);
+              },
+              icon: Image.asset(AppIcons.notification1))
         ]);
   }
 }

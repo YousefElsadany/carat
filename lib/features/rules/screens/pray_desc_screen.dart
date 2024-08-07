@@ -1,9 +1,9 @@
 import 'package:cerat/features/widgets/default_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animation_progress_bar/flutter_animation_progress_bar.dart';
 
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/strings.dart';
+import '../../widgets/fa_progress_bar_widget.dart';
 
 class PrayDescScreen extends StatefulWidget {
   const PrayDescScreen({super.key});
@@ -18,7 +18,7 @@ class _PrayDescScreenState extends State<PrayDescScreen> {
   @override
   void initState() {
     super.initState();
-    currentBarValue = (1 / 11) * 100;
+    currentBarValue = (1 / images.length) * 100;
   }
 
   void _scrollToIndex(int index, int isNext) {
@@ -26,13 +26,13 @@ class _PrayDescScreenState extends State<PrayDescScreen> {
       _controller.nextPage(
           duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
       setState(() {
-        currentBarValue = ((index + 1) / 11) * 100;
+        currentBarValue = ((index + 1) / images.length) * 100;
       });
     } else {
       _controller.previousPage(
           duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
       setState(() {
-        currentBarValue = ((index - 1) / 11) * 100;
+        currentBarValue = ((index - 1) / images.length) * 100;
       });
     }
   }
@@ -48,20 +48,20 @@ class _PrayDescScreenState extends State<PrayDescScreen> {
     AppImages.funeralPrayer4,
     AppImages.funeralPrayer5,
     AppImages.funeralPrayer3,
-    AppImages.funeralPrayer2
+    // AppImages.funeralPrayer2
   ];
   List title(index) => [
-        '( $index / 11 ) النية',
-        '( $index / 11 ) التكبيرة الاولي',
-        '( $index / 11 ) سورة الفاتحة',
-        '( $index / 11 ) التكبيرة الثانية',
-        '( $index / 11 ) الصلاة علي النبي ﷺ',
-        '( $index / 11 ) التكبيرة الثالثة',
-        '( $index / 11 ) الدعاء لمتوفي',
-        '( $index / 11 ) التكبيرة الرابعة',
-        '( $index / 11 ) الدعاء لنفس و للأمة',
-        '( $index / 11 ) التسليم 1',
-        '( $index / 11 ) التسليم 2 '
+        '( $index / 10 ) النية',
+        '( $index / 10 ) التكبيرة الاولي',
+        '( $index / 10 ) سورة الفاتحة',
+        '( $index / 10 ) التكبيرة الثانية',
+        '( $index / 10 ) الصلاة علي النبي ﷺ',
+        '( $index / 10 ) التكبيرة الثالثة',
+        '( $index / 10 ) الدعاء لمتوفي',
+        '( $index / 10 ) التكبيرة الرابعة',
+        '( $index / 10 ) الدعاء لنفس و للأمة',
+        '( $index / 10 ) التسليم 1',
+        // '( $index / 10 ) التسليم 2 '
       ];
   @override
   Widget build(BuildContext context) {
@@ -69,34 +69,7 @@ class _PrayDescScreenState extends State<PrayDescScreen> {
       body: SafeArea(
           child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                  child: Image.asset(AppIcons.backSqu),
-                ),
-                SizedBox(
-                  width: 190,
-                  height: 5,
-                  child: Transform(
-                    alignment: Alignment.center,
-                    transform: Matrix4.identity()..scale(-1.0, 1.0),
-                    child: FAProgressBar(
-                      progressColor: AppColors.secondColor,
-                      backgroundColor: AppColors.lightGray,
-                      currentValue: currentBarValue,
-                    ),
-                  ),
-                ),
-                const SizedBox(),
-              ],
-            ),
-          ),
+          FaProgressBarWidget(currentBarValue: currentBarValue),
           const SizedBox(height: 25),
           Expanded(
             child: PageView(

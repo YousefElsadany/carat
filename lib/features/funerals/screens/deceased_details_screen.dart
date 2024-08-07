@@ -1,4 +1,5 @@
 import 'package:cerat/core/constants/navigator_extension.dart';
+import 'package:cerat/features/funerals/componants/rejected_dialod.dart';
 import 'package:cerat/features/widgets/default_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,14 +11,26 @@ import '../componants/deceased_bottom_sheet.dart';
 import '../componants/mosque_info_widget.dart';
 
 class DeceasedDetailsScreen extends StatefulWidget {
-  const DeceasedDetailsScreen({super.key});
+  final bool isOwner;
+  final int status;
+  const DeceasedDetailsScreen(
+      {super.key, this.isOwner = false, required this.status});
 
   @override
   State<DeceasedDetailsScreen> createState() => _DeceasedDetailsScreenState();
 }
 
 class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
-  
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.status == 3) {
+        showRejectedDialog(context: context);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,11 +47,43 @@ class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("مريم أحمد السليمان",
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineSmall!
-                            .copyWith(color: AppColors.darkGrey)),
+                    Row(
+                      children: [
+                        Text("مريم أحمد السليمان",
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall!
+                                .copyWith(color: AppColors.darkGrey)),
+                        const SizedBox(width: 15),
+                        if (widget.isOwner)
+                          Container(
+                            color: (widget.status == 2
+                                    ? AppColors.yellow
+                                    : AppColors.red)
+                                .withOpacity(0.1),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Row(
+                              children: [
+                                Image.asset(widget.status == 2
+                                    ? AppIcons.warning1
+                                    : AppIcons.close2),
+                                const SizedBox(width: 5),
+                                Text(
+                                    widget.status == 2
+                                        ? 'قيد الانتظار'
+                                        : 'تم الرفض',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall!
+                                        .copyWith(
+                                            color: widget.status == 2
+                                                ? AppColors.yellow
+                                                : AppColors.red))
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
                     Text("أرملة / بديع محمد العزبي",
                         style: Theme.of(context)
                             .textTheme
@@ -47,7 +92,10 @@ class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
                   ],
                 ),
                 const Spacer(),
-                Image.asset(AppIcons.share),
+                GestureDetector(
+                    onTap: () {},
+                    child: Image.asset(
+                        widget.isOwner ? AppIcons.menu : AppIcons.share)),
               ],
             ),
           ),
@@ -80,7 +128,7 @@ class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
             },
             child: deceacedInfoItem(context,
                 imagePath:
-                    'https://s3-alpha-sig.figma.com/img/dcbb/978d/417a11e34af3a9b68393a9d18dac7fe3?Expires=1722211200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=fLWqHvn0Yb3-ICVDinq7wNO5t-yvv9FdB2uW4rDIfF9MLFCM3vCfibeIsluNcy7rQYac0kATYvLqRrQycj1qoORWmlwBdxH8V-STebgx6T3jL4TkB717qeWzOLvV7~eaKSVElaGvvFiKT~z56nSC2PDjbTyk9pLxwaJBKdyzrY~x0rBZPeK28vT9Fu0Ff8MYPGHG15cpBkulzHyRlh0Tk1VDAZU~831UWsyPes0ft04Yzl4uh6pmKj~NEgZz8e17zA0vAtXeOUevTQUZDmV1L8BUGF1itNh050dQUZakLiPBWQfUxlmUrmk3uyzSVPHBuUOgaUemlISmwZ03BzvkCA__',
+                    'https://ig.ft.com/china-mosques/assets/static/desktop-0.6327ed05.jpg',
                 name: 'مسجد الفاروق',
                 date: 'الثلاثاء ، 21 شوال 1445',
                 location: 'الرياض ، حافة'),
@@ -116,109 +164,129 @@ class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
               isTiming: false,
               isPhone: true,
               location: 'هاتفياً'),
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Row(
-              children: [
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SvgPicture.asset(AppIcons.chatt),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 7.0),
-                      child: Text('94',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall!
-                              .copyWith(color: AppColors.secondColor)),
-                    )
-                  ],
-                ),
-                const SizedBox(width: 15),
-                Text('إرسال تعذية لأهل المتوفي',
-                    style: Theme.of(context).textTheme.displaySmall),
-              ],
+          if (widget.isOwner) ...[
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('إستقبال التعزيات من المستخدمين',
+                      style: Theme.of(context).textTheme.headlineMedium),
+                  const SizedBox(width: 15),
+                  SizedBox(
+                      height: 35,
+                      child: FittedBox(
+                          fit: BoxFit.fill,
+                          child: Switch(value: true, onChanged: (value) {})))
+                ],
+              ),
             ),
-          ),
-          Container(
-            color: AppColors.white,
-            child: Column(
-              children: [
-                const SizedBox(height: 15),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: DefaultButton(
-                    onTap: () {
-                      showModalBottomSheet(
-                        context: context,
-                        backgroundColor: AppColors.white,
-                        shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(15))),
-                        isScrollControlled: true,
-                        builder: (context) => const DeceasedBottomSheet(),
-                      );
-                    },
-                    text: 'تقديم تعذية',
+          ] else ...[
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                children: [
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SvgPicture.asset(AppIcons.chatt),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 7.0),
+                        child: Text('94',
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall!
+                                .copyWith(color: AppColors.secondColor)),
+                      )
+                    ],
                   ),
-                ),
-                const Divider(color: AppColors.border, height: 30),
-                ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) => Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 16),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                  flex: 1, child: Image.asset(AppIcons.hands)),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                flex: 8,
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text('محمد منصور اللوغاني',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .headlineSmall!
-                                                .copyWith(
-                                                    color: AppColors
-                                                        .primaryColor)),
-                                        Text('الثلاثاء ، 21 شوال 1445',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall!
-                                                .copyWith(
-                                                    color:
-                                                        AppColors.lightTexts)),
-                                      ],
-                                    ),
-                                    Text(
-                                        'إن لله ما أخذ وله ما أعطي وكل شيء عنده بأجل مسمي فلتصبر ولتحتسب',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium!
-                                            .copyWith(
-                                                color: AppColors.darkGrey)),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    separatorBuilder: (context, index) =>
-                        const Divider(color: AppColors.border, height: 30),
-                    itemCount: 6),
-                const SizedBox(height: 15),
-              ],
+                  const SizedBox(width: 15),
+                  Text('إرسال تعذية لأهل المتوفي',
+                      style: Theme.of(context).textTheme.displaySmall),
+                ],
+              ),
             ),
-          ),
+            Container(
+              color: AppColors.white,
+              child: Column(
+                children: [
+                  const SizedBox(height: 15),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    child: DefaultButton(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          backgroundColor: AppColors.white,
+                          shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(15))),
+                          isScrollControlled: true,
+                          builder: (context) => const DeceasedBottomSheet(),
+                        );
+                      },
+                      text: 'تقديم تعذية',
+                    ),
+                  ),
+                  const Divider(color: AppColors.border, height: 30),
+                  ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) => Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 16),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    flex: 1,
+                                    child: Image.asset(AppIcons.hands)),
+                                const SizedBox(width: 15),
+                                Expanded(
+                                  flex: 8,
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('محمد منصور اللوغاني',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .headlineSmall!
+                                                  .copyWith(
+                                                      color: AppColors
+                                                          .primaryColor)),
+                                          Text('الثلاثاء ، 21 شوال 1445',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall!
+                                                  .copyWith(
+                                                      color: AppColors
+                                                          .lightTexts)),
+                                        ],
+                                      ),
+                                      Text(
+                                          'إن لله ما أخذ وله ما أعطي وكل شيء عنده بأجل مسمي فلتصبر ولتحتسب',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium!
+                                              .copyWith(
+                                                  color: AppColors.darkGrey)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      separatorBuilder: (context, index) =>
+                          const Divider(color: AppColors.border, height: 30),
+                      itemCount: 6),
+                  const SizedBox(height: 15),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -241,7 +309,6 @@ class _DeceasedDetailsScreenState extends State<DeceasedDetailsScreen> {
                   .copyWith(color: AppColors.darkGrey)),
         ],
       );
-
 
   Widget deceacedInfoItem(context,
           {required String imagePath,

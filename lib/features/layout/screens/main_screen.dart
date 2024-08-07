@@ -43,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
     AppIcons.logout
   ];
   List<String> drawRoutes = [
-    '',
+    AppRouterNames.addedRequestesScreen,
     AppRouterNames.savedMosquesScreen,
     AppRouterNames.whoUsScreen,
     AppRouterNames.settingsScreen,
@@ -83,38 +83,43 @@ class _MainScreenState extends State<MainScreen> {
         drawer: Drawer(
           child: Column(
             children: [
-              SizedBox(
-                height: 150.h,
-                child: Container(
-                  decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.border)),
-                  padding: const EdgeInsets.only(top: 50),
-                  child: ListTile(
-                    // trailing: const Icon(Icons.arrow_forward_ios, size: 18),
-                    leading: Container(
-                      height: 51.w,
-                      width: 51.w,
-                      decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                              image: NetworkImage(
-                                  'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541'),
-                              fit: BoxFit.cover)),
+              GestureDetector(
+                onTap: () {
+                  context.goTo(AppRouterNames.profileScreen);
+                },
+                child: SizedBox(
+                  height: 150.h,
+                  child: Container(
+                    decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.border)),
+                    padding: const EdgeInsets.only(top: 50),
+                    child: ListTile(
+                      // trailing: const Icon(Icons.arrow_forward_ios, size: 18),
+                      leading: Container(
+                        height: 51.w,
+                        width: 51.w,
+                        decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                                image: NetworkImage(
+                                    'https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541'),
+                                fit: BoxFit.cover)),
+                      ),
+                      title: Text(
+                        'أحمد مصطفي',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                      subtitle: Text(
+                        'الملف الشخصي',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .copyWith(color: AppColors.mediumGrey),
+                      ),
+                      onTap: () {
+                        context.goTo(AppRouterNames.rProfile);
+                      },
                     ),
-                    title: Text(
-                      'أحمد مصطفي',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    subtitle: Text(
-                      'الملف الشخصي',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall!
-                          .copyWith(color: AppColors.mediumGrey),
-                    ),
-                    onTap: () {
-                      context.goTo(AppRouterNames.rProfile);
-                    },
                   ),
                 ),
               ),
@@ -146,7 +151,7 @@ class _MainScreenState extends State<MainScreen> {
           padding: const EdgeInsets.only(top: 12.0),
           child: FloatingActionButton(
             onPressed: () {
-              //TODO: route to add funerals
+              context.goTo(AppRouterNames.addFuneralsScreen);
             },
             elevation: 0,
             backgroundColor: AppColors.transparent,

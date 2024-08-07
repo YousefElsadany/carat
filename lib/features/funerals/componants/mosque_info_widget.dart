@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/strings.dart';
@@ -101,7 +102,7 @@ class _MosqueInfoWidgetState extends State<MosqueInfoWidget> {
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Image.asset(AppIcons.whats),
+                      SvgPicture.asset(AppIcons.whats),
                       const SizedBox(width: 10),
                       Image.asset(AppIcons.chat),
                     ],

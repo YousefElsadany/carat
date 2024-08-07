@@ -1,7 +1,11 @@
+import 'package:cerat/core/constants/const_methods.dart';
+import 'package:cerat/core/constants/navigator_extension.dart';
+import 'package:cerat/features/widgets/default_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/colors.dart';
+import '../../core/constants/strings.dart';
 
 showMessageDialog({
   required BuildContext context,
@@ -45,6 +49,61 @@ showMessageDialog({
           ],
         );
       });
+}
+
+showCeratDialog({
+  required BuildContext context,
+  required String title,
+  required String subTitle,
+  required String confirmText,
+  required String cancelText,
+  required Function() onConfirmPressed,
+}) {
+  return showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return Dialog(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.topStart,
+              child: TextButton(
+                  onPressed: () {
+                    context.back();
+                  },
+                  child: Image.asset(AppIcons.close)),
+            ),
+            const SizedBox(height: 15),
+            Image.asset(AppImages.warning),
+            const SizedBox(height: 15),
+            Text(title, style: Theme.of(context).textTheme.displayMedium),
+            const SizedBox(height: 15),
+            Text(subTitle, style: Theme.of(context).textTheme.headlineMedium),
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  secondButton(
+                      onTap: () {
+                        context.back();
+                      },
+                      color: AppColors.lightTexts,
+                      text: cancelText,
+                      width: context.screenWidth(context) / 3.1),
+                  DefaultButton(
+                      onTap: onConfirmPressed,
+                      text: confirmText,
+                      width: context.screenWidth(context) / 3.1),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 Widget adaptiveAction(

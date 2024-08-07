@@ -19,6 +19,7 @@ class AppImages {
   static const String warning = "$imagePath/warning.png";
   static const String wifi = "$imagePath/wifi.png";
   static const String map = "$imagePath/map.png";
+  static const String mapp = "$imagePath/mapp.png";
   static const String success = "$imagePath/success.svg";
 }
 
@@ -78,6 +79,7 @@ class AppIcons {
   static const String facebook = "$iconPath/facebook.svg";
   static const String instagram = "$iconPath/instagram.svg";
   static const String mail = "$iconPath/mail.svg";
+  static const String time = "$iconPath/time.svg";
   static const String support = "$iconPath/support.svg";
   static const String twitter = "$iconPath/twitter.svg";
   static const String hands = "$iconPath/hands.png";
@@ -92,6 +94,8 @@ class AppIcons {
   static const String addFunerals = "$iconPath/addFunerals.svg";
   static const String send = "$iconPath/send.svg";
   static const String chatt = "$iconPath/chat.svg";
+  static const String prayTimes = "$iconPath/prayTimes.png";
+  static const String menu = "$iconPath/menu.png";
 }
 
 class CacheKeys {
@@ -126,6 +130,10 @@ class AppRouterNames {
   static const helpScreen = '/help-screen';
   static const contactScreen = '/contact-screen';
   static const complanesScreen = '/complanes-screen';
+  static const notificationsScreen = '/notifications-screen';
+  static const addFuneralsScreen = '/addFunerals-screen';
+  static const addedSuccessScreen = '/addedSuccess-screen';
+  static const addedRequestesScreen = '/addedRequestes-screen';
   static const whoUsScreen = '/whoUs-screen';
   static const settingsScreen = '/settings-screen';
   static const successScreen = '/success-screen';
